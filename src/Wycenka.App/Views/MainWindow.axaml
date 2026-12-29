@@ -120,6 +120,11 @@
                 <MenuItem Header="Przełącz jasny/ciemny" Command="{Binding PrzelaczMotywCommand}" InputGesture="Ctrl+T" />
             </MenuItem>
             <MenuItem Header="Po_moc">
+                <MenuItem Header="_Sprawdź aktualizacje" Command="{Binding AktualizujCommand}" />
+                <MenuItem Header="Aktualizuj _automatycznie" ToggleType="CheckBox"
+                          IsChecked="{Binding AktualizujAutomatycznie, Mode=TwoWay}"
+                          ToolTip.Tip="Nowa wersja pobiera się w tle, a instaluje po zamknięciu programu" />
+                <Separator />
                 <MenuItem Header="_O programie" Command="{Binding OProgramieCommand}" />
             </MenuItem>
         </Menu>
@@ -175,6 +180,10 @@
                         </MenuFlyout>
                     </Button.Flyout>
                 </Button>
+                <!-- Aktualizacje: wyróżniony, gdy nowa wersja czeka na instalację. -->
+                <Button x:Name="PrzyciskAktualizacji" DockPanel.Dock="Right" Margin="0,0,6,0"
+                        Classes.accent="{Binding AktualizacjaCzeka}"
+                        Command="{Binding AktualizujCommand}" Content="{Binding TekstAktualizacji}" />
                 <StackPanel Orientation="Horizontal" Spacing="6">
                     <Button Content="Nowy" Command="{Binding NowyCommand}" ToolTip.Tip="Nowy kosztorys (Ctrl+N)" />
                     <Button Content="Otwórz" Command="{Binding OtworzCommand}" ToolTip.Tip="Otwórz kosztorys (Ctrl+O)" />

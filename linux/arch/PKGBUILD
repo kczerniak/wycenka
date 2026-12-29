@@ -5,7 +5,7 @@
 # Gdy obok PKGBUILD leży już archiwum o tej nazwie (tak robi CI), makepkg użyje go zamiast pobierać.
 
 pkgname=wycenka-bin
-pkgver=0.3.1
+pkgver=0.4.0
 pkgrel=1
 pkgdesc="Program do sporządzania kosztorysów budowlanych (PDF, Excel)"
 arch=('x86_64')
@@ -20,6 +20,7 @@ depends=(
   'shared-mime-info' 'desktop-file-utils' 'hicolor-icon-theme'
 )
 optdepends=(
+  'polkit: instalowanie aktualizacji przyciskiem w programie'
   'xdg-desktop-portal: systemowe okna otwierania i zapisu plików'
   'xorg-xwayland: uruchamianie w sesji Wayland'
 )

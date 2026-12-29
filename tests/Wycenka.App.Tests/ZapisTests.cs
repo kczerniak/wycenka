@@ -31,6 +31,14 @@ internal sealed class SztuczneDialogi : IDialogi
     }
 
     public Task OtworzZewnetrznieAsync(string sciezka) => Task.CompletedTask;
+
+    public Uri? OtwartaStrona { get; private set; }
+
+    public Task OtworzStroneAsync(Uri adres)
+    {
+        OtwartaStrona = adres;
+        return Task.CompletedTask;
+    }
 }
 
 public class ZapisTests

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Globalization;
 using Avalonia;
+using Wycenka.App.Services;
 
 namespace Wycenka.App;
 
@@ -19,6 +20,9 @@ sealed class Program
         CultureInfo.DefaultThreadCurrentUICulture = pl;
         CultureInfo.CurrentCulture = pl;
         CultureInfo.CurrentUICulture = pl;
+
+        if (InstalatorAktualizacji.Dotyczy(args))
+            return InstalatorAktualizacji.Uruchom(args);
 
         if (TrybWsadowy.Dotyczy(args))
             return TrybWsadowy.Uruchom(args);

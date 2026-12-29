@@ -26,6 +26,11 @@ public partial class MainWindow : Window
         {
             vm.Dialogi = new Dialogi(this);
             vm.OdswiezMotyw();
+            vm.ZamknijProgram += () =>
+            {
+                _zamykanieZatwierdzone = true;
+                Close();
+            };
             vm.PropertyChanged += (_, a) =>
             {
                 if (a.PropertyName == nameof(MainViewModel.WybranaPozycja) && vm.WybranaPozycja is { } p)

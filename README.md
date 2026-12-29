@@ -25,7 +25,10 @@ Paczka dla Archa dodaje program do menu, ikonę i otwieranie plików `.wycenka` 
 - **Podpowiedzi** – w polach Podstawa, Opis i j.m. po wpisaniu pierwszych liter pojawiają się wcześniej użyte wartości (także z poprzednich kosztorysów) i typowe jednostki.
 - **Eksport do PDF i Excela (.xlsx)** – zestawienie kosztów bez wierszy o wartości 0,00 zł; bez VAT kończy się „Wartością całościową”.
 - **Zapis do pliku `.wycenka`** (JSON), ostrzeżenie o niezapisanych zmianach.
+- **Aktualizacje** – program sam sprawdza i pobiera nowe wersje, a instaluje je po zamknięciu; można też kliknąć „Sprawdź aktualizacje” na pasku. Na Archu instalację potwierdza się hasłem. Automat wyłącza się w menu Pomoc.
 - **Motywy: jasny, ciemny i brązowy** – domyślnie jak w systemie; wybór z listy pod przyciskiem „Motyw” na pasku narzędzi lub w menu Widok → Motyw, Ctrl+T szybko przełącza jasny ↔ ciemny. Wybór jest zapamiętywany.
+
+Przy sprawdzaniu aktualizacji program łączy się tylko z GitHubem i nie wysyła żadnych danych z kosztorysów.
 
 Przykładowy kosztorys: [`przyklady/Remont łazienki.wycenka`](przyklady/).
 

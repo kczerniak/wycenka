@@ -38,6 +38,9 @@ public sealed class UstawieniaAplikacji
     /// <summary>Ciemny wariant, na który przełącza przycisk na pasku (Ciemny albo Brązowy).</summary>
     public Motyw OstatniCiemny { get; set; } = Motyw.Ciemny;
 
+    /// <summary>Sprawdzanie i pobieranie nowych wersji przy starcie, instalacja po zamknięciu programu.</summary>
+    public bool AktualizujAutomatycznie { get; set; } = true;
+
     // Historia wpisów do podpowiedzi (najnowsze na początku) – uzupełniana przy zapisie kosztorysu.
     public List<string> HistoriaPodstawa { get; set; } = [];
     public List<string> HistoriaOpis { get; set; } = [];

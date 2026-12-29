@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 
 namespace Wycenka.App.Services;
@@ -22,4 +23,6 @@ public interface IDialogi
     Task KomunikatAsync(string tytul, string tresc);
 
     Task OtworzZewnetrznieAsync(string sciezka);
+
+    Task OtworzStroneAsync(Uri adres);
 }

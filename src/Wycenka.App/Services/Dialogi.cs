@@ -76,6 +76,8 @@ public sealed class Dialogi(Window wlasciciel) : IDialogi
         }
     }
 
+    public Task OtworzStroneAsync(Uri adres) => wlasciciel.Launcher.LaunchUriAsync(adres);
+
     /// <summary>Okno z treścią i przyciskami; zwraca indeks klikniętego przycisku albo -1.</summary>
     private Task<int> Pokaz(string tytul, string tresc, params string[] przyciski)
     {
