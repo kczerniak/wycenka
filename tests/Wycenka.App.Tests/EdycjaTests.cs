@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
@@ -118,6 +119,42 @@ public class EdycjaTests : IDisposable
         Assert.Equal(1, pole.CaretIndex);
         okno.Close();
     }
+
+    [AvaloniaTheory]
+    [InlineData("S zł/j.m.", "7", 7)]          // „0,00” + 7 dawało 0,007
+    [InlineData("Ilość", "4*2,5+3", 13)]       // „0” + obmiar dawało 4*2,5+30
+    public void Liczba_wpisana_po_kliknieciu_mysza_zastepuje_stara(string kolumna, string wpis, double oczekiwane)
+    {
+        var vm = NowyVm();
+        var p = vm.WybranaPozycja!;
+        var okno = Pokaz(vm);
+        var siatka = Siatka(okno);
+        okno.Width = 1600;
+        Dispatcher.UIThread.RunJobs();
+
+        var nr = siatka.Columns.ToList().FindIndex(c => (string?)c.Header == kolumna);
+        var komorka = siatka.GetVisualDescendants().OfType<DataGridRow>().First()
+            .GetVisualDescendants().OfType<DataGridCell>().ElementAt(nr);
+        var punkt = komorka.TranslatePoint(new Avalonia.Point(komorka.Bounds.Width / 2, komorka.Bounds.Height / 2), okno)!.Value;
+        for (var i = 0; i < 2; i++)            // pierwszy klik zaznacza komórkę, drugi wchodzi w edycję
+        {
+            okno.MouseDown(punkt, MouseButton.Left);
+            okno.MouseUp(punkt, MouseButton.Left);
+            Dispatcher.UIThread.RunJobs();
+        }
+
+        Assert.IsType<TextBox>(okno.FocusManager?.GetFocusedElement());
+        foreach (var znak in wpis) okno.KeyTextInput(znak.ToString());
+        okno.KeyPressQwerty(PhysicalKey.Enter, RawInputModifiers.None);
+        Dispatcher.UIThread.RunJobs();
+
+        Assert.Equal((decimal)oczekiwane, kolumna == "Ilość" ? p.Ilosc : p.CenaS);
+        okno.Close();
+    }
+
+    [Fact]
+    public void Domyslna_sciezka_ustawien_jest_bezwzgledna() =>
+        Assert.True(Path.IsPathRooted(UstawieniaAplikacji.DomyslnaSciezka));
 
     [AvaloniaFact]
     public void Podstawa_podpowiada_wczesniej_wpisana_wartosc()

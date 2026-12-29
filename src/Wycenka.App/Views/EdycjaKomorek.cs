@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using Avalonia;
@@ -14,6 +15,7 @@ namespace Wycenka.App.Views;
 /// – strzałki ←/→ (oraz Home/End) przesuwają kursor w tekście i nigdy nie wyrzucają z komórki
 ///   (domyślnie DataGrid przechodził do sąsiedniej komórki, gdy kursor był na brzegu tekstu);
 /// – w polu wieloliniowym (opis robót) dotyczy to też ↑/↓, a Enter wstawia nową linię;
+/// – wejście w pole liczbowe zaznacza całą zawartość, więc wpisana liczba zastępuje starą;
 /// – edycja zaczęta pisaniem zaczyna się od wpisanej litery (jak w zwykłych kolumnach);
 /// – Enter na podświetlonej podpowiedzi wybiera ją.
 /// </summary>
@@ -36,9 +38,22 @@ public static class EdycjaKomorek
             pole.AddHandler(InputElement.KeyDownEvent, PoKlawiszu, RoutingStrategies.Bubble);
         }
 
+        var wpisany = (e.EditingEventArgs as TextInputEventArgs)?.Text;
+
+        // Pola liczbowe: zaznacz całość, żeby wpisana liczba zastąpiła starą
+        // (bez tego wpisanie 7 w „0,00” dawało 0,007).
+        if (pole is TextBox liczba && string.IsNullOrEmpty(wpisany))
+            Dispatcher.UIThread.Post(liczba.SelectAll);
+
+        // Nie podpowiadaj dokładnie tego, co już jest wpisane.
+        if (pole is AutoCompleteBox lista)
+            lista.ItemFilter = (szukany, pozycja) =>
+                pozycja is string p && !string.IsNullOrEmpty(szukany) &&
+                p.StartsWith(szukany, StringComparison.CurrentCultureIgnoreCase) &&
+                !p.Equals(szukany, StringComparison.CurrentCultureIgnoreCase);
+
         if (pole is AutoCompleteBox or PoleZPodpowiedziami)
         {
-            var wpisany = (e.EditingEventArgs as TextInputEventArgs)?.Text;
             // Szablon pola jest gotowy dopiero po pierwszym przebiegu układu.
             Dispatcher.UIThread.Post(() =>
             {
