@@ -1,0 +1,39 @@
+# Maintainer: kczerniak <https://github.com/kczerniak>
+#
+# Paczka z gotowego archiwum z wydania na GitHubie.
+#   makepkg -si
+# Gdy obok PKGBUILD leży już archiwum o tej nazwie (tak robi CI), makepkg użyje go zamiast pobierać.
+
+pkgname=wycenka-bin
+pkgver=0.3.1
+pkgrel=1
+pkgdesc="Program do sporządzania kosztorysów budowlanych (PDF, Excel)"
+arch=('x86_64')
+url="https://github.com/kczerniak/wycenka"
+license=('custom')
+depends=(
+  'glibc' 'gcc-libs' 'zlib'
+  'icu'                 # polskie formaty liczb i dat w .NET
+  'fontconfig'          # Skia
+  'libx11' 'libice' 'libsm' 'libxi' 'libxcursor' 'libxrandr' 'libxext'   # okno (X11 / XWayland)
+  'xdg-utils'           # otwieranie PDF-a po eksporcie
+  'shared-mime-info' 'desktop-file-utils' 'hicolor-icon-theme'
+)
+optdepends=(
+  'xdg-desktop-portal: systemowe okna otwierania i zapisu plików'
+  'xorg-xwayland: uruchamianie w sesji Wayland'
+)
+provides=('wycenka')
+conflicts=('wycenka')
+# strip niszczy jednoplikowe programy .NET (ucina dołączone biblioteki).
+options=('!strip' '!debug')
+source=("wycenka-$pkgver-linux-x64.tar.gz::$url/releases/download/v$pkgver/Wycenka-linux-x64.tar.gz")
+sha256sums=('SKIP')
+
+package() {
+  cd "$srcdir/wycenka"
+  install -Dm755 Wycenka "$pkgdir/usr/bin/wycenka"
+  install -Dm644 wycenka.desktop "$pkgdir/usr/share/applications/wycenka.desktop"
+  install -Dm644 wycenka.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/wycenka.png"
+  install -Dm644 wycenka-mime.xml "$pkgdir/usr/share/mime/packages/wycenka.xml"
+}

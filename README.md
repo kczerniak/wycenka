@@ -1,6 +1,19 @@
 # Wycenka
 
-Program do sporządzania kosztorysów budowlanych na Windows. Jeden plik `Wycenka.exe` – bez instalacji, bez .NET na komputerze użytkownika.
+Program do sporządzania kosztorysów budowlanych na Windows i Linuksa. Jeden plik – bez .NET na komputerze użytkownika.
+
+## Pobieranie
+
+Wszystkie pliki są na stronie [wydań](https://github.com/kczerniak/wycenka/releases/latest).
+
+| System | Plik | Jak uruchomić |
+|---|---|---|
+| Windows (zwykły PC) | `Wycenka-win-x64.exe` | pobrać i odpalić |
+| Windows na ARM | `Wycenka-win-arm64.exe` | pobrać i odpalić |
+| Arch Linux | `wycenka-bin-*-x86_64.pkg.tar.zst` | `sudo pacman -U wycenka-bin-*.pkg.tar.zst` |
+| inny Linux x86_64 | `Wycenka-linux-x64.tar.gz` | rozpakować i odpalić `./wycenka/Wycenka` |
+
+Paczka dla Archa dodaje program do menu, ikonę i otwieranie plików `.wycenka` dwuklikiem. Na innych dystrybucjach potrzebne są biblioteki ICU, fontconfig i X11 (zwykle już są w systemie z pulpitem).
 
 ## Co potrafi
 
@@ -12,7 +25,7 @@ Program do sporządzania kosztorysów budowlanych na Windows. Jeden plik `Wycenk
 - **Podpowiedzi** – w polach Podstawa, Opis i j.m. po wpisaniu pierwszych liter pojawiają się wcześniej użyte wartości (także z poprzednich kosztorysów) i typowe jednostki.
 - **Eksport do PDF i Excela (.xlsx)** – zestawienie kosztów bez wierszy o wartości 0,00 zł; bez VAT kończy się „Wartością całościową”.
 - **Zapis do pliku `.wycenka`** (JSON), ostrzeżenie o niezapisanych zmianach.
-- **Motywy: jasny, ciemny i brązowy** – domyślnie jak w Windowsie; wybór z listy pod przyciskiem „Motyw” na pasku narzędzi lub w menu Widok → Motyw, Ctrl+T szybko przełącza jasny ↔ ciemny. Wybór jest zapamiętywany.
+- **Motywy: jasny, ciemny i brązowy** – domyślnie jak w systemie; wybór z listy pod przyciskiem „Motyw” na pasku narzędzi lub w menu Widok → Motyw, Ctrl+T szybko przełącza jasny ↔ ciemny. Wybór jest zapamiętywany.
 
 Przykładowy kosztorys: [`przyklady/Remont łazienki.wycenka`](przyklady/).
 
@@ -30,7 +43,8 @@ Przykładowy kosztorys: [`przyklady/Remont łazienki.wycenka`](przyklady/).
 ### Wiersz poleceń
 
 ```
-Wycenka.exe kosztorys.wycenka --pdf wynik.pdf --xlsx wynik.xlsx
+Wycenka.exe kosztorys.wycenka --pdf wynik.pdf --xlsx wynik.xlsx     # Windows
+wycenka kosztorys.wycenka --pdf wynik.pdf --xlsx wynik.xlsx         # Linux
 ```
 
 Eksportuje bez otwierania okna (kod wyjścia 0 = OK, 1 = błąd; szczegóły w `wycenka-blad.txt`).
@@ -52,7 +66,7 @@ Kwoty są zaokrąglane do groszy na poziomie pozycji i narzutów.
 
 ## Budowanie
 
-Wymagany [.NET SDK 10](https://dotnet.microsoft.com/download). Exe dla Windowsa da się zbudować na dowolnym systemie (także na macOS).
+Wymagany [.NET SDK 10](https://dotnet.microsoft.com/download). Wersje na Windowsa i Linuksa da się zbudować na dowolnym systemie (także na macOS).
 
 ```bash
 # testy
@@ -64,9 +78,15 @@ dotnet run --project src/Wycenka.App
 # jeden plik exe – Windows x64 (zwykłe PC) i ARM64 (np. Parallels na Macu z Apple Silicon)
 dotnet publish src/Wycenka.App -c Release -r win-x64   -o artifacts/win-x64
 dotnet publish src/Wycenka.App -c Release -r win-arm64 -o artifacts/win-arm64
+
+# Linux x86_64 – dist/Wycenka-linux-x64.tar.gz
+linux/spakuj.sh
+
+# paczka pacmana (na Archu, po linux/spakuj.sh) – dist/wycenka-bin-*.pkg.tar.zst
+linux/arch/zbuduj-paczke.sh
 ```
 
-GitHub Actions buduje i testuje projekt na Windowsie przy każdym pushu. Po wypchnięciu taga `v*` (np. `v0.1.0`) tworzy wydanie z gotowymi plikami exe.
+GitHub Actions buduje i testuje projekt na Windowsie i Linuksie przy każdym pushu (paczkę dla Archa instaluje i sprawdza na prawdziwym Archu). Po wypchnięciu taga `v*` (np. `v0.1.0`) tworzy wydanie z gotowymi plikami.
 
 ## Struktura
 
@@ -74,6 +94,7 @@ GitHub Actions buduje i testuje projekt na Windowsie przy każdym pushu. Po wypc
 src/Wycenka.Core   model, obliczenia, zapis plików, eksport PDF/Excel (bez UI)
 src/Wycenka.App    aplikacja Avalonia (MVVM, CommunityToolkit.Mvvm)
 tests/             testy jednostkowe + testy UI w trybie headless
+linux/             pakowanie na Linuksa (skrót w menu, typ pliku, PKGBUILD)
 przyklady/         przykładowe kosztorysy
 ```
 

@@ -17,7 +17,7 @@ public enum Motyw
 
 /// <summary>
 /// Ustawienia programu zapamiętywane między uruchomieniami
-/// (%APPDATA%\Wycenka\ustawienia.json). Błędy odczytu/zapisu są ignorowane.
+/// (Windows: %APPDATA%\Wycenka\ustawienia.json, Linux: ~/.config/Wycenka/ustawienia.json). Błędy odczytu/zapisu są ignorowane.
 /// </summary>
 public sealed class UstawieniaAplikacji
 {
@@ -27,8 +27,11 @@ public sealed class UstawieniaAplikacji
         Converters = { new JsonStringEnumConverter() },
     };
 
+    // DoNotVerify: na Linuksie bez katalogu ~/.config .NET zwróciłby pustą ścieżkę
+    // i ustawienia trafiłyby do bieżącego folderu.
     public static string DomyslnaSciezka => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Wycenka", "ustawienia.json");
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.DoNotVerify),
+        "Wycenka", "ustawienia.json");
 
     public Motyw Motyw { get; set; } = Motyw.Systemowy;
 

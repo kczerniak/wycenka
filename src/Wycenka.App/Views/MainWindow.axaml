@@ -108,7 +108,7 @@
             </MenuItem>
             <MenuItem Header="_Widok">
                 <MenuItem Header="_Motyw">
-                    <MenuItem Header="_Systemowy (jak Windows)" ToggleType="Radio" GroupName="motyw"
+                    <MenuItem Header="{Binding EtykietaSystemowego, StringFormat='_{0}'}" ToggleType="Radio" GroupName="motyw"
                               IsChecked="{Binding MotywSystemowy, Mode=TwoWay}" />
                     <MenuItem Header="_Jasny" ToggleType="Radio" GroupName="motyw"
                               IsChecked="{Binding MotywJasny, Mode=TwoWay}" />
@@ -141,7 +141,7 @@
                     </StackPanel>
                     <Button.Flyout>
                         <MenuFlyout Placement="BottomEdgeAlignedRight">
-                            <MenuItem Header="Systemowy (jak Windows)" ToggleType="Radio" GroupName="motywPasek"
+                            <MenuItem Header="{Binding EtykietaSystemowego}" ToggleType="Radio" GroupName="motywPasek"
                                       IsChecked="{Binding MotywSystemowy, Mode=TwoWay}">
                                 <MenuItem.Icon>
                                     <Ellipse Width="12" Height="12" Stroke="Gray" StrokeThickness="1">

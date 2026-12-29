@@ -129,7 +129,11 @@ public sealed class Dialogi(Window wlasciciel) : IDialogi
 
     private async Task<int> PokazModalnie(Window okno)
     {
+        // Na Linuksie niektóre menedżery okien (np. openbox) zdejmują maksymalizację z okna,
+        // nad którym otwarto okno modalne – po zamknięciu przywracamy poprzedni stan.
+        var stan = wlasciciel.WindowState;
         var wynik = await okno.ShowDialog<int?>(wlasciciel);
+        if (wlasciciel.WindowState != stan) wlasciciel.WindowState = stan;
         return wynik ?? -1;
     }
 }

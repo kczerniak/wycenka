@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Wycenka
+GenericName=Kosztorysy budowlane
+Comment=Program do sporządzania kosztorysów budowlanych
+Exec=wycenka %f
+Icon=wycenka
+Terminal=false
+Categories=Office;Finance;
+Keywords=kosztorys;wycena;KNR;budowa;remont;
+MimeType=application/x-wycenka;
+StartupWMClass=Wycenka

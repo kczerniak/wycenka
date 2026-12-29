@@ -56,6 +56,10 @@ public partial class MainViewModel
     /// <summary>Czy faktycznie wyświetlany jest ciemny wariant (także gdy wynika z ustawień Windowsa).</summary>
     public bool CiemnyAktywny => MotywAplikacji.CiemnyAktywny;
 
+    /// <summary>Opis motywu „Systemowy” na liście – zależny od systemu, na którym działa program.</summary>
+    public string EtykietaSystemowego =>
+        System.OperatingSystem.IsWindows() ? "Systemowy (jak Windows)" : "Systemowy (jak pulpit)";
+
     /// <summary>Nazwa wybranego motywu – napis na przycisku na pasku narzędzi.</summary>
     public string NazwaMotywu => Motyw switch
     {

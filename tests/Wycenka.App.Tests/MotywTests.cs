@@ -257,7 +257,7 @@ public class MotywTests
             Dispatcher.UIThread.RunJobs();
 
             var pozycje = lista.Items.OfType<MenuItem>().ToList();
-            Assert.Equal(["Systemowy (jak Windows)", "Jasny", "Ciemny", "Brązowy"], pozycje.Select(p => (string)p.Header!));
+            Assert.Equal([vm.EtykietaSystemowego, "Jasny", "Ciemny", "Brązowy"], pozycje.Select(p => (string)p.Header!));
             Assert.Equal([false, true, false, false], pozycje.Select(p => p.IsChecked));
 
             var katalog = Environment.GetEnvironmentVariable("WYCENKA_ZRZUTY")
